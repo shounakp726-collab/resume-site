@@ -1,2 +1,8 @@
 [build]
   publish = "."
+
+# old address of this design
+[[redirects]]
+  from = "/v2/*"
+  to = "/"
+  status = 301
