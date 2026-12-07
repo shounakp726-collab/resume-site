@@ -10,13 +10,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#0a9fe0;
-    --blue-d:#0786be;
-    --blue-soft:#e3f4fc;
-    --ink:#121418;
-    --text:#4b5160;
-    --muted:#8a919e;
-    --line:#e7eaef;
+    --blue:#6a4bb0;          /* accent: royal purple */
+    --blue-d:#553a94;
+    --blue-soft:#f0e9fa;
+    --plum:#3b2763;
+    --gold:#d4a843;
+    --gold-d:#a67c1f;
+    --gold-soft:#fbf1d8;
+    --cream:#fbf7ef;
+    --paper:#fffdf8;
+    --ink:#221b33;
+    --text:#4f485f;
+    --muted:#8c8599;
+    --line:#ece4d6;
     --white:#fff;
     --ease:cubic-bezier(.16,1,.3,1);
   }
@@ -25,47 +31,56 @@
   body{
     font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
     color:var(--text);font-size:15px;line-height:1.75;
-    background:#aab7c9;
+    background:#f3ecdf;
     overflow:hidden;
   }
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 
-  /* ---------- page backdrop: night sky + mountains ---------- */
-  .backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;
-    background:linear-gradient(180deg,#2c3a6b 0%,#55679a 45%,#8e9fbe 75%,#c9d3e0 100%)}
-  .stars{position:absolute;inset:0}
-  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:tw 3s ease-in-out infinite}
-  @keyframes tw{50%{opacity:.15}}
-  .mountains{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%}
+  /* ---------- page backdrop: warm cream with soft light ---------- */
+  .backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;background:#f3ecdf}
+  .backdrop::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(59,39,99,.10) 1px,transparent 1px);background-size:22px 22px;
+    mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:blob 18s ease-in-out infinite alternate}
+  .blob.b1{width:520px;height:520px;left:-140px;top:-160px;background:#c9b4ec}
+  .blob.b2{width:600px;height:600px;right:-180px;bottom:-220px;background:#f2d58c;animation-delay:-6s}
+  .blob.b3{width:360px;height:360px;left:45%;top:60%;background:#e9dcf7;opacity:.6;animation-delay:-11s}
+  @keyframes blob{to{transform:translate(60px,40px) scale(1.12)}}
 
   /* ---------- shell ---------- */
   .shell{
     position:relative;z-index:1;height:100vh;height:100dvh;
     display:grid;grid-template-columns:400px 1fr 86px;
-    padding:54px 30px 20px 60px;gap:0;
+    padding:44px 40px 30px 50px;gap:0;
     max-width:1880px;margin:0 auto;
   }
 
   /* ---------- left profile card ---------- */
   .card{
     position:relative;overflow:hidden;
-    background:rgba(41,55,104,.35);
-    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    background:
+      radial-gradient(circle at 85% 8%,rgba(212,168,67,.35),transparent 38%),
+      linear-gradient(165deg,#2c1d4d 0%,#3b2763 45%,#5b3f8c 100%);
+    border-radius:26px 0 0 26px;
     color:#fff;text-align:center;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     padding:40px 30px 30px;
     animation:slideL 1s var(--ease) both;
   }
-  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,39,80,.25),rgba(29,39,80,.05) 50%,rgba(29,39,80,.45));pointer-events:none}
+  .card::before{ /* fine dot texture + gold arc */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:18px 18px}
+  .card::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-210px;bottom:-230px;
+    border:1px solid rgba(212,168,67,.45);box-shadow:0 0 0 40px rgba(212,168,67,.05),0 0 0 80px rgba(212,168,67,.04);pointer-events:none}
   .card > *{position:relative}
   @keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 
   .avatar{
-    width:164px;height:164px;border-radius:50%;
-    background:#f3f6fa;border:4px solid #fff;
-    box-shadow:8px 8px 0 rgba(255,255,255,.28);
+    width:164px;height:164px;flex:none;aspect-ratio:1;border-radius:50%;
+    background:#f3f6fa;border:4px solid var(--cream);
+    box-shadow:0 0 0 6px rgba(212,168,67,.55),0 18px 40px rgba(0,0,0,.3);
     display:grid;place-items:center;overflow:hidden;
     animation:pop .9s .3s var(--ease) both, float 6s 1.4s ease-in-out infinite;
   }
@@ -73,7 +88,8 @@
   @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
   @keyframes float{50%{transform:translateY(-6px)}}
   .card h1{font-size:36px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin-top:30px}
-  .card .title{font-size:19px;font-weight:300;opacity:.95;margin-top:4px}
+  .card .title{font-size:16px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#f2d58c;margin-top:6px}
+  .card .title::after{content:"";display:block;width:44px;height:2px;background:var(--gold);margin:14px auto 0;border-radius:2px}
   .quick{
     display:flex;gap:6px;margin-top:22px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.18)
   }
@@ -86,13 +102,13 @@
     margin-top:38px;padding:13px 38px;border:2px solid #fff;border-radius:6px;color:#fff;background:transparent;
     font-size:17px;font-weight:400;transition:background .3s,color .3s;
   }
-  .btn-outline:hover{background:#fff;color:#2c3a6b}
+  .btn-outline:hover{background:var(--gold);border-color:var(--gold);color:#2c1d4d}
   .copy{margin-top:auto;padding-top:30px;font-size:13.5px;opacity:.7}
 
   /* ---------- main content panel ---------- */
   .panel{
-    background:#fff;position:relative;overflow:hidden;
-    box-shadow:0 20px 60px rgba(20,30,60,.25);
+    background:var(--paper);position:relative;overflow:hidden;
+    box-shadow:0 30px 70px rgba(59,39,99,.18);
     animation:rise 1s .15s var(--ease) both;
   }
   @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -120,13 +136,14 @@
     font-size:30px;font-weight:600;color:var(--ink);margin-bottom:34px;letter-spacing:-.01em;
   }
   h2.sec::after{
-    content:"";position:absolute;z-index:-1;right:-16px;bottom:4px;width:52px;height:30px;border-radius:999px;
-    background:var(--blue-soft);
+    content:"";position:absolute;z-index:-1;left:0;bottom:-8px;width:54px;height:4px;border-radius:4px;
+    background:linear-gradient(90deg,var(--gold),#f2d58c);
   }
 
   /* hero */
   .hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:40px;min-height:560px}
-  .hero .kicker{font-size:21px;color:var(--muted);font-weight:300}
+  .hero .kicker{font-size:15px;color:var(--gold-d);font-weight:600;letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .hero .kicker::before{content:"";width:34px;height:2px;background:var(--gold)}
   .hero h3{font-size:64px;line-height:1.1;font-weight:600;color:var(--ink);letter-spacing:-.02em;margin:6px 0 26px}
   .hero p{font-size:18px;max-width:28em}
   .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
@@ -134,9 +151,9 @@
     padding:15px 40px;border-radius:5px;font-size:18px;border:2px solid transparent;
     transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s,border-color .25s;
   }
-  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(10,159,224,.35)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(106,75,176,.35)}
   .btn-primary:hover{background:var(--blue-d);transform:translateY(-2px)}
-  .btn-ghost{background:#fff;border-color:#d3d7de;color:var(--text);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+  .btn-ghost{background:var(--paper);border-color:#d3d7de;color:var(--text);box-shadow:0 6px 16px rgba(0,0,0,.08)}
   .btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
   .hero-wrap{position:relative;margin-right:-90px}
   .hero-art{
@@ -148,7 +165,7 @@
   .page.active .hero-art img{transform:scale(1)}
   @keyframes circleIn{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
   .hero-wrap::before{ /* rotating dashed orbit */
-    content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed #bfe6f8;
+    content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed rgba(212,168,67,.6);
     animation:spin 40s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -164,7 +181,7 @@
   .f-chart svg{width:120px;height:70px}
   .page.active .f-chart{animation-delay:.7s,1.6s}
   .f-check{right:40px;top:30px;padding:10px 16px 10px 10px}
-  .f-check svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#2c3a6b;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .f-check svg{width:34px;height:34px;padding:7px;border-radius:50%;background:#3b2763;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
   .f-check b{color:var(--blue)}
   .page.active .f-check{animation-delay:.9s,2.2s}
   .f-search{right:10px;bottom:90px;width:64px;height:64px;border-radius:50%;justify-content:center}
@@ -187,7 +204,8 @@
   /* stats / achievements */
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}
   .stat{
-    border:1px solid var(--line);border-radius:14px;padding:30px 26px;text-align:center;
+    background:linear-gradient(160deg,var(--gold-soft),var(--paper) 70%);
+    border:1px solid #f0e2bd;border-radius:14px;padding:30px 26px;text-align:center;
     box-shadow:0 10px 30px rgba(20,30,60,.06);transition:transform .35s var(--ease),box-shadow .35s;
   }
   .stat:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(20,30,60,.1)}
@@ -200,7 +218,7 @@
   .tl-item{position:relative;padding-bottom:36px}
   .tl-item::before{
     content:"";position:absolute;left:-43px;top:4px;width:16px;height:16px;border-radius:50%;
-    background:#fff;border:3px solid var(--blue);transition:background .3s,transform .3s;
+    background:var(--paper);border:3px solid var(--blue);transition:background .3s,transform .3s;
   }
   .tl-item:hover::before{background:var(--blue);transform:scale(1.15)}
   .tl-date{display:inline-block;font-size:13px;font-weight:500;color:var(--blue);background:var(--blue-soft);padding:2px 12px;border-radius:999px}
@@ -213,50 +231,56 @@
   /* skills */
   .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
   .sg{border:1px solid var(--line);border-radius:14px;padding:30px;transition:border-color .3s,box-shadow .3s}
-  .sg:hover{border-color:var(--blue);box-shadow:0 14px 34px rgba(10,159,224,.12)}
+  .sg:hover{border-color:var(--blue);box-shadow:0 14px 34px rgba(106,75,176,.12)}
   .sg svg{width:44px;height:44px;stroke:var(--blue);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
   .sg h4{font-size:20px;color:var(--ink);font-weight:600;margin:14px 0 16px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--blue-soft);color:#0b5f86;transition:background .25s,color .25s}
+  .chip{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--blue-soft);color:#4a2f86;transition:background .25s,color .25s}
   .chip:hover{background:var(--blue);color:#fff}
 
   /* certificates */
   .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
   .cert{
-    border-radius:14px;padding:34px 30px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:34px 30px;background:var(--paper);border:1px solid var(--line);
     box-shadow:0 10px 30px rgba(20,30,60,.06);position:relative;overflow:hidden;
     transition:transform .35s var(--ease);
   }
   .cert:hover{transform:translateY(-6px)}
-  .cert::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--blue-soft)}
+  .cert::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--gold-soft)}
   .cert svg{position:relative;z-index:1;width:42px;height:42px;stroke:var(--blue);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
   .cert .k{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:18px}
   .cert h4{font-size:20px;color:var(--ink);font-weight:600;line-height:1.35;margin-top:6px}
   .cert p{font-size:15px;margin-top:6px}
 
   /* contact */
-  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px}
-  .c-item{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
-  .c-item svg{width:28px;height:28px;flex:none;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
-  .c-item small{display:block;font-size:13px;color:var(--muted)}
-  .c-item a,.c-item span{font-size:17px;color:var(--ink)}
-  .c-item a:hover{color:var(--blue)}
-  form{display:grid;gap:16px}
-  .field{position:relative}
-  .field input,.field textarea{
-    width:100%;font:inherit;font-size:16px;color:var(--ink);
-    border:1px solid #d6dbe2;border-radius:6px;padding:16px 16px 10px;background:#fff;transition:border-color .25s,box-shadow .25s;
+  .contact-lead{font-size:18px;max-width:34em;margin:-6px 0 34px}
+  .contact-cards{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:22px}
+  .cc{
+    display:flex;flex-direction:column;gap:2px;padding:30px 28px;border-radius:18px;background:var(--paper);
+    border:1px solid var(--line);box-shadow:0 12px 30px rgba(59,39,99,.06);
+    transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;
   }
-  .field textarea{min-height:150px;resize:vertical}
-  .field label{position:absolute;left:16px;top:13px;font-size:15px;color:var(--muted);pointer-events:none;transition:all .2s var(--ease);background:#fff;padding:0 4px}
-  .field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
-  .field input:focus+label,.field input:not(:placeholder-shown)+label,
-  .field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:-10px;font-size:12px;color:var(--blue)}
-  .hidden{display:none}
+  a.cc:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 20px 44px rgba(106,75,176,.16)}
+  .cc-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--blue-soft);margin-bottom:18px;transition:background .3s}
+  a.cc:hover .cc-ic{background:var(--blue)}
+  .cc-ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+  a.cc:hover .cc-ic svg{stroke:#fff}
+  .cc small{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cc b{font-size:17px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+  .cc em{font-style:normal;font-size:14px;color:var(--blue);margin-top:10px}
+  .cv-banner{
+    margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    padding:30px 34px;border-radius:18px;color:#fff;
+    background:radial-gradient(circle at 90% 0%,rgba(212,168,67,.4),transparent 45%),linear-gradient(120deg,#2c1d4d,#5b3f8c);
+  }
+  .cv-banner h3{font-size:24px;font-weight:600}
+  .cv-banner p{opacity:.85}
+  .btn-gold{background:var(--gold);color:#2c1d4d;font-weight:600;box-shadow:0 10px 24px rgba(212,168,67,.35)}
+  .btn-gold:hover{background:#e6bd5c;transform:translateY(-2px)}
 
   /* ---------- right icon nav ---------- */
   .rail{
-    background:#fff;border-left:1px solid var(--line);
+    background:var(--paper);border-radius:0 26px 26px 0;box-shadow:0 30px 70px rgba(59,39,99,.12);border-left:1px solid var(--line);
     display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;
     animation:slideR 1s .3s var(--ease) both;
   }
@@ -289,7 +313,7 @@
   @media (max-width:1000px){
     body{overflow:auto}
     .shell{display:block;height:auto;padding:0}
-    .card{padding:60px 24px 40px;background:rgba(41,55,104,.55)}
+    .card{padding:60px 24px 40px;border-radius:0}
     .copy{display:none}
     .panel{min-height:100vh;animation:none}
     .page{position:relative;inset:auto;display:none;overflow:visible;padding:44px 22px 120px;transform:none}
@@ -298,7 +322,7 @@
     .hero-wrap{margin:10px auto 0;max-width:360px;width:82%;order:-1}
     .f-chart{left:-34px;bottom:10px;transform:scale(.85)}.f-check{right:-20px;top:6px}.f-search{display:none}
     .hero h3{font-size:42px}
-    .services,.cols,.contact-grid{grid-template-columns:1fr;gap:34px}
+    .services,.cols,.contact-cards{grid-template-columns:1fr;gap:20px}
     .services{margin-top:50px}
     .stats,.skill-groups,.cert-grid{grid-template-columns:1fr}
     .rail{position:fixed;left:0;right:0;bottom:0;z-index:20;flex-direction:row;padding:6px 10px;border-left:0;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);animation:none}
@@ -316,7 +340,7 @@
   @media print{
     @page{size:A4;margin:12mm}
     body{overflow:visible;background:#fff;font-size:10.5pt}
-    .backdrop,.rail,.btns,.btn-outline,.copy,.quick,.hero-wrap,form,#contact{display:none!important}
+    .backdrop,.rail,.btns,.btn-outline,.copy,.quick,.hero-wrap,#contact{display:none!important}
     .shell{display:block;height:auto;padding:0}
     .card{background:#fff;color:var(--ink);padding:0 0 10px;backdrop-filter:none;flex-direction:row;gap:20px;justify-content:flex-start;text-align:left;border-bottom:2px solid var(--blue)}
     .card::before{display:none}
@@ -334,16 +358,29 @@
     .tl-item,.sg,.cert,.stat,.svc{break-inside:avoid}
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Person",
+  "name":"Shounak Pal",
+  "jobTitle":"Data Analyst",
+  "url":"https://shounakresume.netlify.app/",
+  "image":"https://shounakresume.netlify.app/photo.jpg",
+  "email":"mailto:sougatap57@gmail.com",
+  "telephone":"+91 62902 71194",
+  "address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressCountry":"IN"},
+  "alumniOf":{"@type":"CollegeOrUniversity","name":"Techno India University"},
+  "knowsAbout":["Data Analysis","Data Validation","Root Cause Analysis","Risk and Impact Analysis","Quality Control","Client Reporting","Stakeholder Communication","Microsoft Excel"],
+  "award":"Best Employee Award (3 times), Cognizant"
+}
+</script>
+<meta property="og:title" content="Shounak Pal — Data Analyst">
+<meta property="og:image" content="https://shounakresume.netlify.app/photo.jpg">
+<meta name="theme-color" content="#3b2763">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
-    <div class="stars" id="stars"></div>
-    <svg class="mountains" viewBox="0 0 1600 500" preserveAspectRatio="none">
-      <path d="M0 330 L120 250 L200 290 L330 170 L420 240 L520 150 L600 210 L720 120 L830 230 L960 140 L1080 250 L1190 170 L1300 240 L1420 160 L1600 260 L1600 500 L0 500Z" fill="#7b8cb3" opacity=".55"/>
-      <path d="M0 400 L150 290 L260 350 L380 230 L470 300 L600 200 L700 300 L820 240 L930 330 L1050 220 L1170 320 L1290 250 L1400 330 L1500 280 L1600 340 L1600 500 L0 500Z" fill="#5d6c97" opacity=".8"/>
-      <path d="M380 230 L410 262 L395 258 L372 270 L360 252Z M600 200 L630 235 L612 230 L590 244 L578 222Z M1050 220 L1080 252 L1062 248 L1040 260 L1030 242Z" fill="#e9eef7" opacity=".85"/>
-      <path d="M0 460 L180 380 L320 430 L470 360 L640 440 L800 370 L960 440 L1120 380 L1290 440 L1450 390 L1600 430 L1600 500 L0 500Z" fill="#46557f"/>
-    </svg>
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   </div>
 
   <div class="shell">
@@ -364,7 +401,7 @@
         <a href="mailto:sougatap57@gmail.com">sougatap57@gmail.com</a>
         <span>Kolkata, India</span>
       </div>
-      <button class="btn-outline" type="button" data-print>Download CV</button>
+      <a class="btn-outline" href="ShounakPal-Resume.pdf" download="ShounakPal-Resume.pdf">Download CV</a>
       <p class="copy">© 2026 All rights reserved.</p>
     </aside>
 
@@ -379,7 +416,7 @@
             <h3 class="st">Shounak Pal</h3>
             <p class="st">Results-oriented professional with experience in data validation, root cause analysis, reporting, compliance and quality assurance. Proficient in Microsoft Excel, with strong analytical, communication and organizational skills — turning messy data into accurate, client-ready findings.</p>
             <div class="btns st">
-              <button class="btn btn-primary" type="button" data-print>Download CV</button>
+              <a class="btn btn-primary" href="ShounakPal-Resume.pdf" download="ShounakPal-Resume.pdf">Download CV</a>
               <a class="btn btn-ghost" href="#contact" data-go="contact">Contact</a>
             </div>
           </div>
@@ -389,13 +426,13 @@
             </div>
             <div class="float f-chart" aria-hidden="true">
               <svg viewBox="0 0 120 70">
-                <line x1="6" y1="64" x2="114" y2="64" stroke="#e6eef5" stroke-width="2"/>
-                <rect class="bar" style="animation-delay:.9s"  x="12" y="38" width="13" height="26" rx="3" fill="#bfe6f8"/>
-                <rect class="bar" style="animation-delay:1s"   x="32" y="26" width="13" height="38" rx="3" fill="#8fd0f0"/>
-                <rect class="bar" style="animation-delay:1.1s" x="52" y="42" width="13" height="22" rx="3" fill="#bfe6f8"/>
-                <rect class="bar" style="animation-delay:1.2s" x="72" y="18" width="13" height="46" rx="3" fill="#0a9fe0"/>
-                <rect class="bar" style="animation-delay:1.3s" x="92" y="8"  width="13" height="56" rx="3" fill="#0786be"/>
-                <polyline class="trend" points="18,34 38,22 58,38 78,14 98,4" fill="none" stroke="#2c3a6b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="6" y1="64" x2="114" y2="64" stroke="#efe7da" stroke-width="2"/>
+                <rect class="bar" style="animation-delay:.9s"  x="12" y="38" width="13" height="26" rx="3" fill="#ddd0f2"/>
+                <rect class="bar" style="animation-delay:1s"   x="32" y="26" width="13" height="38" rx="3" fill="#b9a3e0"/>
+                <rect class="bar" style="animation-delay:1.1s" x="52" y="42" width="13" height="22" rx="3" fill="#ddd0f2"/>
+                <rect class="bar" style="animation-delay:1.2s" x="72" y="18" width="13" height="46" rx="3" fill="#6a4bb0"/>
+                <rect class="bar" style="animation-delay:1.3s" x="92" y="8"  width="13" height="56" rx="3" fill="#553a94"/>
+                <polyline class="trend" points="18,34 38,22 58,38 78,14 98,4" fill="none" stroke="#3b2763" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
               <span>Data validation</span>
             </div>
@@ -565,33 +602,27 @@
       <!-- CONTACT -->
       <section class="page" id="contact" aria-label="Contact">
         <h2 class="sec st">Get in Touch</h2>
-        <div class="contact-grid">
-          <div class="st">
-            <div class="c-item">
-              <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-              <div><small>Phone</small><a href="tel:+916290271194">+91 62902 71194</a></div>
-            </div>
-            <div class="c-item">
-              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-              <div><small>Email</small><a href="mailto:sougatap57@gmail.com">sougatap57@gmail.com</a></div>
-            </div>
-            <div class="c-item">
-              <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <div><small>Location</small><span>Kolkata, India</span></div>
-            </div>
-            <div class="c-item">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              <div><small>Website</small><a href="https://shounakresume.netlify.app/">shounakresume.netlify.app</a></div>
-            </div>
+        <p class="contact-lead st">The quickest way to reach me is a phone call. I’m based in Kolkata and open to Data Analyst opportunities.</p>
+        <div class="contact-cards">
+          <a class="cc st" href="tel:+916290271194">
+            <span class="cc-ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <small>Call me</small><b>+91 62902 71194</b><em>Tap to call →</em>
+          </a>
+          <a class="cc st" href="mailto:sougatap57@gmail.com">
+            <span class="cc-ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+            <small>Email</small><b>sougatap57@gmail.com</b><em>Write to me →</em>
+          </a>
+          <div class="cc st">
+            <span class="cc-ic"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <small>Location</small><b>Kolkata, India</b>
           </div>
-          <form class="st" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" action="/thanks.html">
-            <input type="hidden" name="form-name" value="contact">
-            <p class="hidden"><label>Leave empty <input name="company"></label></p>
-            <div class="field"><input id="f-name" name="name" placeholder=" " required><label for="f-name">Your name</label></div>
-            <div class="field"><input id="f-email" name="email" type="email" placeholder=" " required><label for="f-email">Your email</label></div>
-            <div class="field"><textarea id="f-msg" name="message" placeholder=" " required></textarea><label for="f-msg">Message</label></div>
-            <div><button class="btn btn-primary" type="submit">Send Message</button></div>
-          </form>
+        </div>
+        <div class="cv-banner st">
+          <div>
+            <h3>Want the full resume?</h3>
+            <p>One-page, ATS-friendly PDF.</p>
+          </div>
+          <a class="btn btn-gold" href="ShounakPal-Resume.pdf" download="ShounakPal-Resume.pdf">Download CV</a>
         </div>
       </section>
     </main>
@@ -618,17 +649,6 @@
   </div>
 
 <script>
-  // stars
-  const stars = document.getElementById('stars');
-  for (let i = 0; i < 90; i++) {
-    const s = document.createElement('i');
-    s.style.left = Math.random()*100 + '%';
-    s.style.top = Math.random()*55 + '%';
-    s.style.animationDelay = (Math.random()*3).toFixed(2) + 's';
-    if (Math.random() > .8) { s.style.width = s.style.height = '3px'; }
-    stars.appendChild(s);
-  }
-
   // section switching
   const order = ['about','resume','skills','work','contact'];
   const pages = Object.fromEntries(order.map(id => [id, document.getElementById(id)]));
@@ -675,8 +695,6 @@
   show(location.hash.slice(1) || 'about', false);
   if (innerWidth <= 1000) window.scrollTo(0,0);
 
-  // Download CV -> print-friendly version
-  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
 </script>
 </body>
 </html>
