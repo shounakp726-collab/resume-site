@@ -118,7 +118,7 @@
 
   /* ---------- main content panel ---------- */
   .panel{
-    background:var(--paper);position:relative;overflow:hidden;
+    background:var(--paper);position:relative;overflow:hidden;overflow:clip;
     box-shadow:0 30px 70px rgba(59,39,99,.18);
     animation:rise 1s .15s var(--ease) both;
   }
@@ -263,9 +263,40 @@
   .cert h4{font-size:20px;color:var(--ink);font-weight:600;line-height:1.35;margin-top:6px}
   .cert p{font-size:15px;margin-top:6px}
 
+  /* projects */
+  .sec-lead{margin:-14px 0 30px;color:var(--muted)}
+  .projects{display:grid;gap:22px}
+  .proj{
+    display:grid;grid-template-columns:250px 1fr;border-radius:20px;overflow:hidden;background:var(--paper);
+    border:1px solid var(--line);box-shadow:0 14px 36px rgba(59,39,99,.07);
+    transition:transform .4s var(--ease),box-shadow .4s;
+  }
+  .proj:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(59,39,99,.13)}
+  .proj-kpi{
+    position:relative;padding:28px 26px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:190px;
+    background:radial-gradient(circle at 100% 0%,rgba(212,168,67,.45),transparent 50%),linear-gradient(150deg,#2c1d4d,#5b3f8c);
+  }
+  .kpi-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f2d58c}
+  .kpi-v{font-size:38px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  .kpi-sm{font-size:24px}
+  .kpi-arrow{position:absolute;top:22px;right:22px;width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,255,255,.14);stroke:#f2d58c;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .kpi-bars{position:absolute;top:22px;right:24px;height:56px;display:flex;align-items:flex-end;gap:7px}
+  .kpi-bars i{width:14px;height:var(--h);border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.35);transform-origin:bottom;transform:scaleY(0)}
+  .kpi-bars i:last-child{background:var(--gold)}
+  .page.active .kpi-bars i{animation:grow 1s .6s var(--ease) forwards}
+  .kpi-doc{position:absolute;top:18px;right:20px;width:50px;height:50px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .proj-body{padding:26px 30px;position:relative}
+  .proj-no{position:absolute;top:20px;right:26px;font-size:34px;font-weight:600;color:#efe7da;line-height:1}
+  .proj-body h3{font-size:21px;font-weight:600;color:var(--ink);margin-bottom:8px;padding-right:50px}
+  .proj-body p{font-size:15.5px}
+  .proj-body p b{color:var(--blue);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tags span{font-size:12.5px;padding:4px 12px;border-radius:999px;background:var(--gold-soft);color:#7a5a12;border:1px solid #f0e2bd}
+  .award-card{background:linear-gradient(160deg,var(--gold-soft),var(--paper) 70%)}
+
   /* contact */
   .contact-lead{font-size:18px;max-width:34em;margin:-6px 0 34px}
-  .contact-cards{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:22px}
+  .contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .cc{
     display:flex;flex-direction:column;gap:2px;padding:30px 28px;border-radius:18px;background:var(--paper);
     border:1px solid var(--line);box-shadow:0 12px 30px rgba(59,39,99,.06);
@@ -360,6 +391,7 @@
     .stats{grid-template-columns:repeat(3,1fr);gap:16px}
     .skill-groups,.cert-grid{grid-template-columns:1fr 1fr;gap:20px}
     .cols{grid-template-columns:1fr;gap:20px}
+    .proj{grid-template-columns:210px 1fr}
     .contact-cards{grid-template-columns:1fr 1fr;gap:18px}
     .cv-banner{padding:26px 28px}
     /* bottom dock */
@@ -405,6 +437,7 @@
     .btns{gap:10px}.btn{padding:13px 26px;font-size:16px;flex:1;text-align:center}
     h2.sec{font-size:26px}
     .services,.stats,.skill-groups,.cert-grid,.contact-cards{grid-template-columns:1fr}
+    .proj{grid-template-columns:1fr}.proj-kpi{min-height:150px;padding:22px}.proj-body{padding:22px}.kpi-v{font-size:32px}
     .services{gap:30px;margin-top:48px}
     .svc h4{font-size:20px}.svc p{font-size:15.5px}
     .tl{padding-left:26px}.tl-item::before{left:-35px}
@@ -455,8 +488,9 @@
   "telephone":"+91 62902 71194",
   "address":{"@type":"PostalAddress","addressLocality":"Kolkata","addressCountry":"IN"},
   "alumniOf":{"@type":"CollegeOrUniversity","name":"Techno India University"},
-  "knowsAbout":["Data Analysis","Data Validation","Root Cause Analysis","Risk and Impact Analysis","Quality Control","Client Reporting","Stakeholder Communication","Microsoft Excel"],
-  "award":"Best Employee Award (3 times), Cognizant"
+  "knowsAbout":["SQL","Python","Data Analysis","Data Validation","Root Cause Analysis","Risk and Impact Analysis","Quality Control","Client Reporting","Stakeholder Communication","Microsoft Excel"],
+  "award":"Best Employee Award (3 times), Cognizant",
+  "sameAs":["https://www.linkedin.com/in/shounak-pal-2566391b4/"]
 }
 </script>
 <meta property="og:title" content="Shounak Pal — Data Analyst">
@@ -479,7 +513,7 @@
       <div class="quick">
         <a href="mailto:sougatap57@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
         <a href="tel:+916290271194" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
-        <a href="https://shounakresume.netlify.app/" aria-label="Website"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        <a href="https://www.linkedin.com/in/shounak-pal-2566391b4/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
       </div>
       <div class="info">
         <a href="tel:+916290271194">+91 62902 71194</a>
@@ -499,7 +533,7 @@
           <div>
             <p class="kicker st">Data Analyst</p>
             <h3 class="st">Shounak Pal</h3>
-            <p class="st">Results-oriented professional with experience in data validation, root cause analysis, reporting, compliance and quality assurance. Proficient in Microsoft Excel, with strong analytical, communication and organizational skills — turning messy data into accurate, client-ready findings.</p>
+            <p class="st">Data Analyst with 3 years of data validation and root cause analysis at Cognizant, now tracking revenue and ad performance for Sougata Sir’s Edutorial. Skilled in Microsoft Excel, SQL and Python — turning messy data into accurate, decision-ready findings.</p>
             <div class="btns st">
               <a class="btn btn-primary" href="ShounakPal-Resume.pdf" download="ShounakPal-Resume.pdf">Download CV</a>
               <a class="btn btn-ghost" href="#contact" data-go="contact">Contact</a>
@@ -523,7 +557,7 @@
             </div>
             <div class="float f-check" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-              <span><b>3×</b> Best Employee</span>
+              <span><b>SQL</b> · Python · Excel</span>
             </div>
             <div class="float f-search" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
@@ -534,32 +568,32 @@
         <div class="services">
           <div class="svc st">
             <svg viewBox="0 0 48 48"><ellipse cx="24" cy="10" rx="15" ry="5"/><path d="M9 10v12c0 2.8 6.7 5 15 5s15-2.2 15-5V10"/><path d="M9 22v12c0 2.8 6.7 5 15 5 2 0 3.9-.1 5.6-.4"/><path d="m31 37 4 4 8-9"/></svg>
-            <h4>Data Validation</h4>
-            <p>Researched, analyzed and validated real-estate and mortgage data issues for U.S.-based clients, ensuring accuracy and compliance with business requirements.</p>
+            <h4>Data Validation &amp; Quality</h4>
+            <p>Checking data for accuracy and compliance, and correcting what is wrong at the source.</p>
           </div>
           <div class="svc st">
             <svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="m30 30 12 12"/><path d="M20 13v8l5 3"/></svg>
             <h4>Root Cause Analysis</h4>
-            <p>Investigated reported issues, identified root causes and implemented data corrections and remediation actions.</p>
+            <p>Tracing every issue back to why it happened, then planning the fix with the people who own it.</p>
           </div>
           <div class="svc st">
             <svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="4"/><path d="M14 34V24M22 34V16M30 34V22M38 34V12" transform="translate(-2 0)"/></svg>
-            <h4>Client Reporting</h4>
-            <p>Built remediation plans and presented findings and detailed RCA to clients and key stakeholders with 100% efficiency.</p>
+            <h4>Reporting &amp; Insights</h4>
+            <p>Turning findings into clear reports and presentations that clients and stakeholders can act on.</p>
           </div>
           <div class="svc st">
             <svg viewBox="0 0 48 48"><path d="M6 40 18 26l8 7 16-19"/><path d="M33 14h9v9"/></svg>
-            <h4>Campaign Tracking</h4>
-            <p>Monitored Facebook ad campaigns, tracking performance and ensuring smooth execution, alongside organic content scheduling.</p>
+            <h4>KPI &amp; Performance Tracking</h4>
+            <p>Monitoring enquiries, revenue and ad results to show what is working and where to improve.</p>
           </div>
         </div>
 
         <div style="margin-top:80px">
-          <h2 class="sec st">Achievements</h2>
+          <h2 class="sec st">Highlights</h2>
           <div class="stats st">
-            <div class="stat"><b data-count="3" data-suffix="×">3×</b><span>Best Employee Award · Cognizant</span></div>
-            <div class="stat"><b data-count="3" data-suffix=" yrs">3 yrs</b><span>Data validation at Cognizant (2022–2025)</span></div>
-            <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>Efficiency presenting RCA to clients</span></div>
+            <div class="stat"><b data-count="3" data-suffix=" yrs">3 yrs</b><span>Data validation &amp; RCA at Cognizant</span></div>
+            <div class="stat"><b>₹3.12L</b><span>Average monthly revenue at Sougata Sir’s Edutorial</span></div>
+            <div class="stat"><b>4.8×</b><span>Value from Facebook ad campaigns</span></div>
           </div>
         </div>
       </section>
@@ -575,11 +609,6 @@
                 <h4>B.Sc. in Information Technology</h4>
                 <p class="role">Techno India University</p>
               </div>
-            </div>
-            <h2 class="sec st" style="margin-top:20px">Certificates</h2>
-            <div class="tl st">
-              <div class="tl-item"><h4>Microsoft Excel: From Beginner to Advanced</h4></div>
-              <div class="tl-item"><h4>Microsoft Excel: Master the Essentials</h4></div>
             </div>
           </div>
           <div>
@@ -600,10 +629,10 @@
                 <h4>Sougata Sir’s Edutorial</h4>
                 <p class="role">Manager · Freelance</p>
                 <ul>
-                  <li>Monitored Facebook ad campaigns, tracking performance and ensuring smooth execution.</li>
-                  <li>Managed organic Facebook content creation, posting and scheduling to improve audience engagement.</li>
-                  <li>Liaised with third-party agency So Digital on custom software development, tracking project progress and supporting recruitment operations.</li>
-                  <li>Supervised teaching staff, coordinated recruitment and monitored day-to-day operations.</li>
+                  <li>Tracked enquiry and revenue performance and improved how efficiently agency-run ads turned into enquiries, raising average monthly revenue to ₹3,12,357.</li>
+                  <li>Monitored Facebook ad performance and kept regular contact with agency So Digital for a smooth transition, helping the Edutorial achieve 4.8× value.</li>
+                  <li>Developed an invoice billing format and introduced an easy, consistent convention for the Edutorial’s records.</li>
+                  <li>Also coordinated So Digital’s custom software development and supervised teaching staff.</li>
                 </ul>
               </div>
               <div class="tl-item">
@@ -627,53 +656,78 @@
           <div class="sg st">
             <svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="m30 30 12 12"/></svg>
             <h4>Analysis &amp; Quality</h4>
-            <div class="chips"><span class="chip">Data Analysis &amp; Validation</span><span class="chip">Root Cause Analysis</span><span class="chip">Risk &amp; Impact Analysis</span><span class="chip">Quality Control</span></div>
+            <div class="chips"><span class="chip">Data Analysis &amp; Validation</span><span class="chip">Root Cause Analysis</span><span class="chip">Risk &amp; Impact Analysis</span><span class="chip">KPI &amp; Revenue Tracking</span><span class="chip">Quality Control</span></div>
           </div>
           <div class="sg st">
             <svg viewBox="0 0 48 48"><path d="M8 10h32v22H20l-8 7v-7H8z"/><path d="M15 18h18M15 24h11"/></svg>
             <h4>Reporting &amp; Communication</h4>
-            <div class="chips"><span class="chip">Client Reporting</span><span class="chip">Stakeholder Communication</span><span class="chip">Cross-functional Collaboration</span><span class="chip">Recruitment Coordination</span></div>
+            <div class="chips"><span class="chip">Client Reporting</span><span class="chip">Stakeholder Communication</span><span class="chip">Cross-functional Collaboration</span></div>
           </div>
           <div class="sg st">
             <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 18h36M18 18v22M30 18v22M6 29h36"/></svg>
-            <h4>Tools</h4>
-            <div class="chips"><span class="chip">Microsoft Excel</span><span class="chip">Facebook Ads monitoring</span><span class="chip">Content scheduling</span></div>
+            <h4>Tools &amp; Languages</h4>
+            <div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">Microsoft Excel</span></div>
           </div>
         </div>
 
-        <h2 class="sec st" style="margin-top:70px">Achievements</h2>
-        <div class="stats st">
-          <div class="stat"><b>3×</b><span>Best Employee Award · Cognizant</span></div>
-          <div class="stat"><b>2</b><span>Microsoft Excel certifications</span></div>
-          <div class="stat"><b>3</b><span>Roles across data, operations &amp; content</span></div>
-        </div>
       </section>
 
-      <!-- PORTFOLIO / CERTS & PROJECTS -->
-      <section class="page" id="work" aria-label="Certificates, projects and awards">
-        <h2 class="sec st">Certificates, Projects &amp; Awards</h2>
+      <!-- PROJECTS, CERTIFICATES & AWARDS -->
+      <section class="page" id="work" aria-label="Projects, certificates and awards">
+        <h2 class="sec st">Projects</h2>
+        <p class="sec-lead st">Analysis work at Sougata Sir’s Edutorial (2026 – Present).</p>
+        <div class="projects">
+          <article class="proj st">
+            <div class="proj-kpi">
+              <span class="kpi-k">Average monthly revenue</span>
+              <b class="kpi-v">₹3,12,357</b>
+              <svg class="kpi-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17 17 5M8 5h9v9"/></svg>
+            </div>
+            <div class="proj-body">
+              <span class="proj-no">01</span>
+              <h3>Revenue &amp; Enquiry Performance</h3>
+              <p>Tracked how enquiries from the agency-run ads turned into revenue, and worked on making that enquiry flow more efficient. The result: average monthly revenue rose to <b>₹3,12,357</b>.</p>
+              <div class="tags"><span>KPI tracking</span><span>Revenue analysis</span><span>Funnel efficiency</span></div>
+            </div>
+          </article>
+          <article class="proj st">
+            <div class="proj-kpi">
+              <span class="kpi-k">Value from ad campaigns</span>
+              <b class="kpi-v">4.8×</b>
+              <span class="kpi-bars" aria-hidden="true"><i style="--h:21%"></i><i style="--h:100%"></i></span>
+            </div>
+            <div class="proj-body">
+              <span class="proj-no">02</span>
+              <h3>Facebook Ads Performance Monitoring</h3>
+              <p>Monitored campaign results regularly and kept in close contact with the agency So Digital, making sure the transition ran smoothly. Sougata Sir’s Edutorial achieved <b>4.8× value</b> from its campaigns.</p>
+              <div class="tags"><span>Performance monitoring</span><span>Stakeholder coordination</span><span>Reporting</span></div>
+            </div>
+          </article>
+          <article class="proj st">
+            <div class="proj-kpi">
+              <span class="kpi-k">Billing process</span>
+              <svg class="kpi-doc" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h18l8 8v32H12z"/><path d="M30 4v8h8M18 22h14M18 29h14M18 36h8"/><circle cx="36" cy="38" r="7" fill="#d4a843" stroke="none"/><path d="m33 38 2 2 4-4" stroke="#2c1d4d"/></svg>
+              <b class="kpi-v kpi-sm">Standardised</b>
+            </div>
+            <div class="proj-body">
+              <span class="proj-no">03</span>
+              <h3>Invoice &amp; Billing System</h3>
+              <p>Developed an invoice bill format and introduced an easy, consistent convention so the Edutorial could record and track payments the same way every time.</p>
+              <div class="tags"><span>Process design</span><span>Data consistency</span><span>Documentation</span></div>
+            </div>
+          </article>
+        </div>
+
+        <h2 class="sec st" style="margin-top:70px">Certificates &amp; Awards</h2>
         <div class="cert-grid">
-          <div class="cert st">
-            <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><circle cx="24" cy="34" r="7"/><path d="m20 40-2 6 6-3 6 3-2-6"/></svg>
-            <span class="k">Certificate</span>
-            <h4>Microsoft Excel: From Beginner to Advanced</h4>
-          </div>
-          <div class="cert st">
-            <svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><circle cx="24" cy="34" r="7"/><path d="m20 40-2 6 6-3 6 3-2-6"/></svg>
-            <span class="k">Certificate</span>
-            <h4>Microsoft Excel: Master the Essentials</h4>
-          </div>
-          <div class="cert st">
-            <svg viewBox="0 0 48 48"><path d="M6 14h36v26H6z"/><path d="M18 14V8h12v6"/><path d="M6 24h36"/></svg>
-            <span class="k">Project</span>
-            <h4>Sougata Sir’s Edutorial</h4>
-            <p>Operations, recruitment, campaign tracking and custom software coordination with So Digital.</p>
-          </div>
-          <div class="cert st">
+          <div class="cert st"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><circle cx="24" cy="34" r="7"/><path d="m20 40-2 6 6-3 6 3-2-6"/></svg><span class="k">Certificate · HackerRank</span><h4>SQL for Beginners</h4></div>
+          <div class="cert st"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><circle cx="24" cy="34" r="7"/><path d="m20 40-2 6 6-3 6 3-2-6"/></svg><span class="k">Certificate · Udemy</span><h4>Complete Python Bootcamp</h4></div>
+          <div class="cert st"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><circle cx="24" cy="34" r="7"/><path d="m20 40-2 6 6-3 6 3-2-6"/></svg><span class="k">Certificate</span><h4>Microsoft Excel: From Beginner to Advanced</h4></div>
+          <div class="cert st"><svg viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="26" rx="3"/><circle cx="24" cy="34" r="7"/><path d="m20 40-2 6 6-3 6 3-2-6"/></svg><span class="k">Certificate</span><h4>Microsoft Excel: Master the Essentials</h4></div>
+          <div class="cert award-card st">
             <svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="11"/><path d="m18 27-4 15 10-5 10 5-4-15"/></svg>
-            <span class="k">Award</span>
+            <span class="k">Award · Cognizant</span>
             <h4>Best Employee Award × 3</h4>
-            <p>Cognizant</p>
           </div>
         </div>
       </section>
@@ -690,6 +744,10 @@
           <a class="cc st" href="mailto:sougatap57@gmail.com">
             <span class="cc-ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
             <small>Email</small><b>sougatap57@gmail.com</b><em>Write to me →</em>
+          </a>
+          <a class="cc st" href="https://www.linkedin.com/in/shounak-pal-2566391b4/" target="_blank" rel="noopener">
+            <span class="cc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></span>
+            <small>LinkedIn</small><b>shounak-pal-2566391b4</b><em>View profile →</em>
           </a>
           <div class="cc st">
             <span class="cc-ic"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
@@ -712,7 +770,7 @@
         <button type="button" data-go="about" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="lbl">About</span></button>
         <button type="button" data-go="resume" title="Resume"><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span class="lbl">Resume</span></button>
         <button type="button" data-go="skills" title="Skills"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg><span class="lbl">Skills</span></button>
-        <button type="button" data-go="work" title="Certificates, Projects &amp; Awards"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13-1.5 8 5-2.5 5 2.5-1.5-8"/></svg><span class="lbl">Awards</span></button>
+        <button type="button" data-go="work" title="Projects, Certificates &amp; Awards"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13-1.5 8 5-2.5 5 2.5-1.5-8"/></svg><span class="lbl">Projects</span></button>
         <button type="button" data-go="contact" title="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="lbl">Contact</span></button>
       </nav>
       <div class="pager">
@@ -754,6 +812,7 @@
     }
     const pg = pages[id];
     pg.scrollTop = 0;
+    const panel = document.querySelector('.panel'); panel.scrollLeft = 0; panel.scrollTop = 0;
     // restart internal animations
     pg.classList.remove('active'); void pg.offsetWidth; pg.classList.add('active');
     current = id;
