@@ -52,7 +52,7 @@
   /* ---------- shell ---------- */
   .shell{
     position:relative;z-index:1;height:100vh;height:100dvh;
-    display:grid;grid-template-columns:400px 1fr 86px;
+    display:grid;grid-template-columns:400px 1fr 100px;
     padding:44px 40px 30px 50px;gap:0;
     max-width:1880px;margin:0 auto;
   }
@@ -65,8 +65,8 @@
       linear-gradient(165deg,#2c1d4d 0%,#3b2763 45%,#5b3f8c 100%);
     border-radius:26px 0 0 26px;
     color:#fff;text-align:center;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:40px 30px 30px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding:64px 30px 28px;overflow-y:auto;scrollbar-width:none;
     animation:slideL 1s var(--ease) both;
   }
   .card::before{ /* fine dot texture + gold arc */
@@ -103,7 +103,18 @@
     font-size:17px;font-weight:400;transition:background .3s,color .3s;
   }
   .btn-outline:hover{background:var(--gold);border-color:var(--gold);color:#2c1d4d}
+  .card > .avatar{margin-top:auto}
   .copy{margin-top:auto;padding-top:30px;font-size:13.5px;opacity:.7}
+  /* shorter laptop screens: tighten the card so nothing touches the edges */
+  @media (min-width:1001px) and (max-height:900px){
+    .card{padding-top:52px}
+    .avatar{width:140px;height:140px}
+    .card h1{font-size:30px;margin-top:22px}
+    .quick{margin-top:16px}
+    .card .info{margin-top:18px;gap:8px;font-size:16px}
+    .btn-outline{margin-top:26px;padding:11px 34px}
+    .copy{padding-top:20px}
+  }
 
   /* ---------- main content panel ---------- */
   .panel{
@@ -278,57 +289,131 @@
   .btn-gold{background:var(--gold);color:#2c1d4d;font-weight:600;box-shadow:0 10px 24px rgba(212,168,67,.35)}
   .btn-gold:hover{background:#e6bd5c;transform:translateY(-2px)}
 
-  /* ---------- right icon nav ---------- */
+  /* ---------- right nav dock ---------- */
   .rail{
-    background:var(--paper);border-radius:0 26px 26px 0;box-shadow:0 30px 70px rgba(59,39,99,.12);border-left:1px solid var(--line);
-    display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;
+    background:linear-gradient(180deg,var(--paper),#f7f1e6);border-radius:0 26px 26px 0;
+    box-shadow:0 30px 70px rgba(59,39,99,.12);border-left:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0 20px;gap:16px;
     animation:slideR 1s .3s var(--ease) both;
   }
   @keyframes slideR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-  .rail nav{display:flex;flex-direction:column;gap:14px}
-  .rail button{
-    width:52px;height:52px;border:0;background:none;border-radius:12px;display:grid;place-items:center;position:relative;
-    transition:background .25s;
+  .mono{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;
+    font-weight:600;font-size:15px;letter-spacing:.04em;color:#f2d58c;
+    background:linear-gradient(150deg,#2c1d4d,#5b3f8c);box-shadow:0 8px 18px rgba(59,39,99,.25);
+    transition:transform .3s var(--ease);
   }
-  .rail button svg{width:32px;height:32px;stroke:#8d939c;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s,transform .3s var(--ease)}
-  .rail button:hover svg{stroke:var(--ink);transform:scale(1.08)}
-  .rail button[aria-current="true"] svg{stroke:var(--blue)}
-  .rail button[aria-current="true"]::before{content:"";position:absolute;left:-17px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--blue)}
-  .rail button .tip{
-    position:absolute;right:66px;top:50%;transform:translate(8px,-50%);opacity:0;pointer-events:none;
-    background:var(--ink);color:#fff;font-size:13px;padding:5px 12px;border-radius:5px;white-space:nowrap;transition:all .25s var(--ease)
+  .mono:hover{transform:rotate(-6deg) scale(1.05)}
+  .rail nav{
+    display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:22px;
+    background:#f1eaf9;border:1px solid #e6dcf3;
   }
-  .rail button:hover .tip{opacity:1;transform:translate(0,-50%)}
-  .arrows{display:flex;flex-direction:column;gap:6px}
-  .arrows button svg{width:34px;height:34px;stroke-width:1.2}
+  .rail nav button{
+    width:62px;height:62px;border:0;border-radius:16px;background:none;color:#7d7590;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;
+    transition:background .3s var(--ease),color .3s,transform .3s var(--ease),box-shadow .3s;
+  }
+  .rail nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .rail nav button .lbl{font-size:10.5px;font-weight:500;letter-spacing:.02em;line-height:1}
+  .rail nav button:hover{color:var(--plum);background:#fff}
+  .rail nav button[aria-current="true"]{
+    color:#fff;background:linear-gradient(150deg,#5b3f8c,#6a4bb0);box-shadow:0 10px 22px rgba(106,75,176,.35);
+  }
+  .rail nav button[aria-current="true"]::after{
+    content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--gold);
+  }
+  .pager{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .pager button{
+    width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);
+    display:grid;place-items:center;color:var(--plum);transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);
+  }
+  .pager button:hover{background:var(--plum);color:#fff;border-color:var(--plum);transform:scale(1.06)}
+  .pager svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .count{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);line-height:1.2}
+  .count b{font-size:15px;font-weight:600;color:var(--ink)}
+  .count i{width:14px;height:1px;background:var(--gold);margin:3px 0}
 
   /* ---------- responsive ---------- */
   @media (max-width:1280px){
-    .shell{grid-template-columns:330px 1fr 76px;padding:30px 20px 20px 30px}
+    .shell{grid-template-columns:320px 1fr 96px;padding:28px 22px 22px 28px}
     .page{padding:56px 56px 60px 60px}
     .hero h3{font-size:52px}
     .hero-wrap{margin-right:-30px}
     .card h1{font-size:30px}
   }
+  /* ---- tablets (Galaxy Tab portrait ~800px) and phones: stacked layout ---- */
   @media (max-width:1000px){
     body{overflow:auto}
     .shell{display:block;height:auto;padding:0}
-    .card{padding:60px 24px 40px;border-radius:0}
+    .card{padding:56px 28px 44px;border-radius:0;overflow:visible}
+    .card::after{display:none}
+    .card > .avatar{margin-top:0}
     .copy{display:none}
-    .panel{min-height:100vh;animation:none}
-    .page{position:relative;inset:auto;display:none;overflow:visible;padding:44px 22px 120px;transform:none}
+    .panel{min-height:100vh;animation:none;box-shadow:none}
+    .page{position:relative;inset:auto;display:none;overflow:visible;padding:52px 40px 140px;transform:none}
     .page.active{display:block}
-    .hero{grid-template-columns:1fr;min-height:0}
-    .hero-wrap{margin:10px auto 0;max-width:360px;width:82%;order:-1}
-    .f-chart{left:-34px;bottom:10px;transform:scale(.85)}.f-check{right:-20px;top:6px}.f-search{display:none}
-    .hero h3{font-size:42px}
-    .services,.cols,.contact-cards{grid-template-columns:1fr;gap:20px}
-    .services{margin-top:50px}
-    .stats,.skill-groups,.cert-grid{grid-template-columns:1fr}
-    .rail{position:fixed;left:0;right:0;bottom:0;z-index:20;flex-direction:row;padding:6px 10px;border-left:0;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);animation:none}
-    .rail nav{flex-direction:row;justify-content:space-around;width:100%;gap:0}
-    .rail button[aria-current="true"]::before{left:12px;right:12px;top:-7px;bottom:auto;width:auto;height:3px}
-    .rail .tip,.arrows{display:none}
+    .hero{grid-template-columns:1fr;min-height:0;gap:34px}
+    .hero-wrap{margin:14px auto 0;max-width:380px;width:78%;order:-1}
+    .f-chart{left:-30px;bottom:10px}.f-check{right:-24px;top:10px}
+    .hero h3{font-size:46px}
+    .services{grid-template-columns:1fr 1fr;gap:34px 40px;margin-top:60px}
+    .stats{grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill-groups,.cert-grid{grid-template-columns:1fr 1fr;gap:20px}
+    .cols{grid-template-columns:1fr;gap:20px}
+    .contact-cards{grid-template-columns:1fr 1fr;gap:18px}
+    .cv-banner{padding:26px 28px}
+    /* bottom dock */
+    .rail{
+      position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;
+      flex-direction:row;justify-content:center;padding:0;border:0;border-radius:22px;background:none;box-shadow:none;animation:none;
+    }
+    .mono,.pager{display:none}
+    .rail nav{
+      flex-direction:row;justify-content:space-between;width:100%;max-width:520px;margin:0 auto;
+      background:rgba(255,253,248,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border:1px solid var(--line);box-shadow:0 14px 34px rgba(59,39,99,.18);
+    }
+    .rail nav button{flex:1;width:auto;height:58px}
+    .rail nav button[aria-current="true"]::after{display:none}
+  }
+  /* Galaxy Tab portrait: show card as a wide horizontal banner */
+  @media (min-width:700px) and (max-width:1000px){
+    .card{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"av name" "av title" "av quick" "av info" "av cv";
+      column-gap:44px;row-gap:0;text-align:left;justify-items:start;align-items:center;padding:54px 56px 50px}
+    .card > .avatar{grid-area:av;width:190px;height:190px}
+    .card h1{grid-area:name;margin-top:0}
+    .card .title{grid-area:title}
+    .card .title::after{margin:12px 0 0}
+    .quick{grid-area:quick}
+    .card .info{grid-area:info;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:15.5px}
+    .btn-outline{grid-area:cv;margin-top:20px}
+  }
+  /* phones */
+  @media (max-width:600px){
+    .card{padding:48px 20px 40px}
+    .avatar{width:140px;height:140px}
+    .card h1{font-size:30px;margin-top:22px}
+    .page{padding:40px 20px 130px}
+    .hero-wrap{width:86%;max-width:330px}
+    .f-chart{left:-12px;bottom:-4px;padding:8px 10px 7px;border-radius:12px;font-size:11px}
+    .f-chart svg{width:62px;height:36px}
+    .f-check{right:-12px;top:-2px;padding:6px 12px 6px 6px;font-size:12px;gap:7px}
+    .f-check svg{width:26px;height:26px;padding:5px}
+    .f-search{display:none}
+    .hero h3{font-size:38px}
+    .hero p{font-size:16px}
+    .btns{gap:10px}.btn{padding:13px 26px;font-size:16px;flex:1;text-align:center}
+    h2.sec{font-size:26px}
+    .services,.stats,.skill-groups,.cert-grid,.contact-cards{grid-template-columns:1fr}
+    .services{gap:30px;margin-top:48px}
+    .svc h4{font-size:20px}.svc p{font-size:15.5px}
+    .tl{padding-left:26px}.tl-item::before{left:-35px}
+    .cv-banner{flex-direction:column;align-items:flex-start;padding:24px}
+    .cv-banner .btn{width:100%}
+    .rail{left:8px;right:8px}
+    .rail nav{padding:6px;gap:2px}
+    .rail nav button{height:54px;border-radius:14px}
+    .rail nav button .lbl{font-size:10px}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -620,23 +705,20 @@
       </section>
     </main>
 
-    <!-- ================= RIGHT ICON RAIL ================= -->
+    <!-- ================= RIGHT NAV DOCK ================= -->
     <div class="rail">
+      <a class="mono" href="#about" data-go="about" aria-label="Back to top">SP</a>
       <nav aria-label="Sections">
-        <button type="button" data-go="about"><span class="tip">About</span>
-          <svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M4 29c0-6 5.4-10 12-10s12 4 12 10z"/></svg></button>
-        <button type="button" data-go="resume"><span class="tip">Resume</span>
-          <svg viewBox="0 0 32 32"><path d="M2 12 16 6l14 6-14 6z"/><path d="M8 15v6c0 2 3.6 4 8 4s8-2 8-4v-6"/><path d="M30 12v8"/></svg></button>
-        <button type="button" data-go="skills"><span class="tip">Skills</span>
-          <svg viewBox="0 0 32 32"><rect x="3" y="9" width="26" height="18" rx="2"/><path d="M11 9V6h10v3M3 17h26"/><path d="M10 17v3M22 17v3"/></svg></button>
-        <button type="button" data-go="work"><span class="tip">Certificates, Projects &amp; Awards</span>
-          <svg viewBox="0 0 32 32"><rect x="7" y="3" width="18" height="26" rx="2"/><path d="M7 25h18"/><path d="M11 3v22" opacity=".6"/></svg></button>
-        <button type="button" data-go="contact"><span class="tip">Contact</span>
-          <svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="m3 9 13 9 13-9"/></svg></button>
+        <button type="button" data-go="about" title="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="lbl">About</span></button>
+        <button type="button" data-go="resume" title="Resume"><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span class="lbl">Resume</span></button>
+        <button type="button" data-go="skills" title="Skills"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg><span class="lbl">Skills</span></button>
+        <button type="button" data-go="work" title="Certificates, Projects &amp; Awards"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.5 13-1.5 8 5-2.5 5 2.5-1.5-8"/></svg><span class="lbl">Awards</span></button>
+        <button type="button" data-go="contact" title="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="lbl">Contact</span></button>
       </nav>
-      <div class="arrows">
-        <button type="button" id="next" aria-label="Next section"><svg viewBox="0 0 32 32"><path d="m12 6 10 10-10 10"/></svg></button>
-        <button type="button" id="prev" aria-label="Previous section"><svg viewBox="0 0 32 32"><path d="M20 6 10 16l10 10"/></svg></button>
+      <div class="pager">
+        <button type="button" id="prev" aria-label="Previous section"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+        <span class="count"><b id="cur">01</b><i></i>05</span>
+        <button type="button" id="next" aria-label="Next section"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
     </div>
   </div>
@@ -676,6 +758,7 @@
     pg.classList.remove('active'); void pg.offsetWidth; pg.classList.add('active');
     current = id;
     navBtns.forEach(b => b.setAttribute('aria-current', b.dataset.go === id ? 'true' : 'false'));
+    const cur = document.getElementById('cur'); if (cur) cur.textContent = String(order.indexOf(id)+1).padStart(2,'0');
     countUp(pg);
     if (push) history.replaceState(null, '', '#' + id);
     if (innerWidth <= 1000) window.scrollTo({top: document.querySelector('.panel').offsetTop, behavior:'smooth'});
